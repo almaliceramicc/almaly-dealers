@@ -4,16 +4,9 @@ name: Зеркало витрины
 # и пушит в almaly-tiles чужим токеном (секрет TILES_TOKEN).
 # Ночное «Обновление каталога» коммитит с [skip ci] и своим GITHUB_TOKEN,
 # поэтому остатки зеркало не запускают и цикла между репозиториями нет.
+# Автозапуск по push отключён, чтобы не конфликтовать с публикациями Almaly Media Hub.
+# Запускайте вручную через Actions → Зеркало витрины → Run workflow при необходимости.
 on:
-  push:
-    branches: [main]
-    paths:
-      - "docs/img/**"
-      - "docs/data.json"
-      - "arts.txt"
-      - "order.txt"
-      - "mirror_catalog.py"
-      - ".github/workflows/mirror.yml"
   workflow_dispatch:
 
 concurrency:
