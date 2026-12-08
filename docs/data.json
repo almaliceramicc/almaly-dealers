@@ -348,7 +348,7 @@
    "pallet": "1пал-72м2-50уп-1440кг",
    "is_new": false,
    "stock": {
-    "msk": 142.56,
+    "msk": 22.56,
     "tver": 72.0,
     "msk_res": 0.0,
     "tver_res": 0.0
@@ -426,7 +426,7 @@
    "pallet": "1пал-72м2-50уп-1440кг",
    "is_new": false,
    "stock": {
-    "msk": 120.24,
+    "msk": 104.4,
     "tver": 175.68,
     "msk_res": 25.92,
     "tver_res": 0.0
@@ -553,7 +553,7 @@
    "pallet": "1пал-72м2-50уп-1440кг",
    "is_new": false,
    "stock": {
-    "msk": 18.72,
+    "msk": 17.28,
     "tver": 888.48,
     "msk_res": 97.92,
     "tver_res": 0.0
@@ -902,7 +902,7 @@
    "pallet": "1пал-46,8м2-26 уп-936кг",
    "is_new": false,
    "stock": {
-    "msk": 179.64,
+    "msk": 174.24,
     "tver": 473.4,
     "msk_res": 23.4,
     "tver_res": 0.0
@@ -957,7 +957,7 @@
    "pallet": "1пал-46,8м2-26 уп-936кг",
    "is_new": false,
    "stock": {
-    "msk": 92.52,
+    "msk": 79.92,
     "tver": 1516.68,
     "msk_res": 0.0,
     "tver_res": 0.0
@@ -1091,7 +1091,7 @@
    "pallet": "1пал-46,8м2-26 уп-936кг",
    "is_new": false,
    "stock": {
-    "msk": 19.44,
+    "msk": 5.04,
     "tver": 48.6,
     "msk_res": 36.0,
     "tver_res": 140.4
@@ -1570,7 +1570,7 @@
    "pallet": "1пал-46,8м2-26 уп-936кг",
    "is_new": false,
    "stock": {
-    "msk": 183.96,
+    "msk": 180.36,
     "tver": 423.0,
     "msk_res": 0.0,
     "tver_res": 0.0
@@ -1595,7 +1595,7 @@
    "pallet": "1пал-46,8м2-26 уп-936кг",
    "is_new": false,
    "stock": {
-    "msk": 167.04,
+    "msk": 154.44,
     "tver": 298.8,
     "msk_res": 0.0,
     "tver_res": 0.0
@@ -1724,7 +1724,7 @@
    "pallet": "1пал-46,8м2-26 уп-936кг",
    "is_new": false,
    "stock": {
-    "msk": 187.2,
+    "msk": 183.6,
     "tver": 2032.2,
     "msk_res": 54.0,
     "tver_res": 0.0
@@ -1901,7 +1901,7 @@
    "pallet": "1пал-46,8м2-26 уп-936кг",
    "is_new": false,
    "stock": {
-    "msk": 361.44,
+    "msk": 327.24,
     "tver": 231.84,
     "msk_res": 0.0,
     "tver_res": 0.0
