@@ -49,11 +49,34 @@ def rows():
         text = urllib.request.urlopen(url, timeout=30).read().decode("utf-8")
         head, _, rest = text.partition("\n")
         head = "Артикулы" + head[head.index(","):]   # первую колонку в таблице переименовывают
-        yield from csv.DictReader(io.StringIO(head + "\n" + rest))
+        yield from ci_rows(csv.DictReader(io.StringIO(head + "\n" + rest)))
 
 
 # Кириллические буквы-двойники в артикулах: «VHF600085С» и «VHF600085C» — одна плитка.
 CYR = str.maketrans("АВЕКМНОРСТУХ", "ABEKMHOPCTYX")
+
+def hkey(s):
+    """Заголовок колонки без учёта регистра, лишних пробелов и BOM."""
+    return " ".join(str(s or "").replace("\ufeff", "").replace("\xa0", " ").split()).upper()
+
+
+class Row(dict):
+    """Строка таблицы: колонки ищутся по нормализованному заголовку (hkey)."""
+    def __getitem__(self, key):
+        return super().__getitem__(hkey(key))
+
+    def get(self, key, default=None):
+        return super().get(hkey(key), default)
+
+    def __contains__(self, key):
+        return super().__contains__(hkey(key))
+
+
+def ci_rows(reader):
+    """Строки csv.DictReader с ключами, нормализованными через hkey."""
+    for row in reader:
+        yield Row({hkey(k): ("" if v is None else v) for k, v in row.items() if k is not None})
+
 
 
 def wanted_arts(path):
