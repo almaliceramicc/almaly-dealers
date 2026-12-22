@@ -175,6 +175,9 @@ class FacesPreserved(unittest.TestCase):
             tiles = {t["art"]: t for t in json.loads(data.read_text(encoding="utf-8"))["tiles"]}
             self.assertEqual(tiles["AAA"]["faces"], 5)
             self.assertEqual(tiles["AAA"]["photos"], ["01"])
+            self.assertEqual(list(tiles["AAA"]),
+                             ["art", "name", "format", "surface", "packing", "pallet",
+                              "faces", "is_new", "stock", "photos"])
             self.assertNotIn("faces", tiles["BBB"])
 
 

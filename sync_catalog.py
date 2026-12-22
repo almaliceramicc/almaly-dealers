@@ -148,10 +148,15 @@ def main():
         return disk_photos(art)
 
     def with_kept(t):
-        kept = t | {"photos": photos_for(t["art"])}
+        kept = {}
         faces = known_faces.get(t["art"].upper().translate(CYR))
-        if faces is not None:
+        for k, v in t.items():
+            kept[k] = v
+            if k == "pallet" and faces is not None:
+                kept["faces"] = faces
+        if faces is not None and "faces" not in kept:
             kept["faces"] = faces
+        kept["photos"] = photos_for(t["art"])
         return kept
 
     tiles = [with_kept(t) for t in catalog()]

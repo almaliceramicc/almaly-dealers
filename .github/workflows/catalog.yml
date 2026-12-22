@@ -20,6 +20,7 @@ jobs:
         with: { python-version: "3.12" }
       - run: python sync_catalog.py
       - name: Закоммитить каталог
+        if: github.ref == 'refs/heads/main'
         run: |
           git config user.name "almaly-bot"
           git config user.email "actions@github.com"
