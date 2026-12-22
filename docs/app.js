@@ -386,6 +386,7 @@ async function renderTile() {
           <table class="spec">
             <tr><th>Формат</th><td>${t.format} см</td></tr>
             <tr><th>Поверхность</th><td>${esc(t.surface)}</td></tr>
+            ${t.faces != null ? `<tr><th>Количество лиц</th><td>${t.faces}</td></tr>` : ''}
             <tr><th>В упаковке</th><td>${nf(sqm)} м²${kg ? ` · ${nf(kg, 1)} кг` : ''}</td></tr>
             <tr><th>Паллета</th><td>${esc(t.pallet) || '—'}</td></tr>
           </table>

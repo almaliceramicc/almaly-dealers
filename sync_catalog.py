@@ -2,7 +2,7 @@
 """Обновляет карточки каталога дилерского портала из Google-таблицы.
 
 Трогает товарные поля: название, формат, покрытие, упаковку, паллету и остатки.
-Список фотографий уже существующей карточки не меняет — его задаёт редактор.
+Список фотографий и количество лиц уже существующей карточки не меняет.
 Если карточка вернулась в каталог и в data.json её ещё нет, кадры читаются с диска
 (docs/img), чтобы повторное добавление не обнуляло галерею.
 На витрину этот скрипт ничего не отправляет: фото и состав карточек уносит
@@ -139,13 +139,22 @@ def disk_photos(art, img_root=None):
 def main():
     old = json.loads(DATA.read_text(encoding="utf-8")) if DATA.exists() else {"tiles": []}
     known = {t["art"]: t.get("photos", []) for t in old["tiles"]}
+    known_faces = {t["art"].upper().translate(CYR): t["faces"]
+                   for t in old["tiles"] if t.get("faces") is not None}
 
     def photos_for(art):
         if art in known:
             return known[art]
         return disk_photos(art)
 
-    tiles = [t | {"photos": photos_for(t["art"])} for t in catalog()]
+    def with_kept(t):
+        kept = t | {"photos": photos_for(t["art"])}
+        faces = known_faces.get(t["art"].upper().translate(CYR))
+        if faces is not None:
+            kept["faces"] = faces
+        return kept
+
+    tiles = [with_kept(t) for t in catalog()]
     tiles.sort(key=lambda t, r=order_rank(): tile_key(t, r))
 
     # Таблицу правят вручную: переименованная колонка артикулов однажды уже оставила

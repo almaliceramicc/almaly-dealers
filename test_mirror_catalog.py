@@ -150,5 +150,33 @@ class DiskPhotosCyrillic(unittest.TestCase):
             self.assertEqual(sync_catalog.disk_photos("VHF600085С", root), ["01", "02"])
 
 
+class FacesPreserved(unittest.TestCase):
+    def test_sync_keeps_faces_and_skips_missing(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            data = Path(tmp) / "data.json"
+            data.write_text(json.dumps({"tiles": [
+                {"art": "AAA", "name": "A", "format": "60×60", "photos": ["01"], "faces": 5},
+                {"art": "BBB", "name": "B", "format": "60×60", "photos": ["01"]},
+            ]}), encoding="utf-8")
+            old_data, old_catalog = sync_catalog.DATA, sync_catalog.catalog
+            sync_catalog.DATA = data
+            sync_catalog.catalog = lambda: [
+                {"art": "AAA", "name": "A", "format": "60×60", "surface": "Глянец",
+                 "packing": "", "pallet": "", "is_new": False,
+                 "stock": {"msk": 0, "tver": 0, "msk_res": 0, "tver_res": 0}},
+                {"art": "BBB", "name": "B", "format": "60×60", "surface": "Матовая",
+                 "packing": "", "pallet": "", "is_new": False,
+                 "stock": {"msk": 0, "tver": 0, "msk_res": 0, "tver_res": 0}},
+            ]
+            try:
+                sync_catalog.main()
+            finally:
+                sync_catalog.DATA, sync_catalog.catalog = old_data, old_catalog
+            tiles = {t["art"]: t for t in json.loads(data.read_text(encoding="utf-8"))["tiles"]}
+            self.assertEqual(tiles["AAA"]["faces"], 5)
+            self.assertEqual(tiles["AAA"]["photos"], ["01"])
+            self.assertNotIn("faces", tiles["BBB"])
+
+
 if __name__ == "__main__":
     unittest.main()
