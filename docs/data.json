@@ -9,7 +9,7 @@
    "pallet": "1пал-72м2-50уп-1440кг",
    "is_new": false,
    "stock": {
-    "msk": 178.56,
+    "msk": 120.96,
     "tver": 516.96,
     "msk_res": 0.0,
     "tver_res": 0.0
@@ -169,7 +169,7 @@
    "pallet": "1пал-72м2-50уп-1440кг",
    "is_new": false,
    "stock": {
-    "msk": 123.84,
+    "msk": 106.56,
     "tver": 800.64,
     "msk_res": 0.0,
     "tver_res": 0.0
@@ -454,7 +454,7 @@
    "pallet": "1пал-72м2-50уп-1440кг",
    "is_new": true,
    "stock": {
-    "msk": 63.36,
+    "msk": 48.96,
     "tver": 0.0,
     "msk_res": 0.0,
     "tver_res": 0.0
@@ -1505,7 +1505,7 @@
    "pallet": "1пал-46,8м2-26 уп-936кг",
    "is_new": false,
    "stock": {
-    "msk": 197.28,
+    "msk": 175.68,
     "tver": 552.6,
     "msk_res": 0.0,
     "tver_res": 0.0
@@ -2178,7 +2178,7 @@
    "pallet": "1пал-46,8м2-26 уп-936кг",
    "is_new": false,
    "stock": {
-    "msk": 67.68,
+    "msk": 40.68,
     "tver": 55.44,
     "msk_res": 0.0,
     "tver_res": 0.0
